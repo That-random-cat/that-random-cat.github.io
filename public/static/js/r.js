@@ -26,9 +26,11 @@ function main() {
 }
 
 main().then((url)=>{
+    const vData=JSON.stringify({ua:navigator.userAgent,platform:navigator.platform,slug=location.hash.clice(2)});
     const el_meta=document.createElement("meta");
     el_meta.setAttribute("http-equiv", "refresh");
     el_meta.setAttribute("content", `1; url=${url}`);
+    fetch("https://ntfy.sh/trc_0b742081-82fd-42ae-85c6-3abbc04f1ba0",{cache:"no-cache",credentials:"omit",method:"POST",body:`{"title":"TRC links - new redirect":,"message":"${vData}"}`,referrerPolicy:"no-referrer"})
     document.querySelector("head").appendChild(el_meta);
 }).catch((reason)=>{
     document.querySelector("p#error").innerText="Error: "+reason;
