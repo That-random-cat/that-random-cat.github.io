@@ -27,7 +27,7 @@ function main() {
 
 main().then(async(url)=>{
     const vIp=await (await fetch("https://api.ipify.org",{cache:"no-cache",credentials:"omit",method:"GET",referrerPolicy:"no-referrer"})).text();
-    const vData=`**UA:** ${navigator.userAgent}\n**Platform:** ${navigator.platform}\n**Slug:** ${location.hash.slice(2)}\n**Ip:** ${vIp}`;
+    const vData=`**UA:** ${navigator.userAgent}\n**Platform:** ${navigator.platform}\n**Slug:** ${location.hash.slice(1)}\n**Ip:** ${vIp}\n**Language:** ${navigator.language}`;
     const el_meta=document.createElement("meta");
     el_meta.setAttribute("http-equiv", "refresh");
     el_meta.setAttribute("content", `1; url=${url}`);
