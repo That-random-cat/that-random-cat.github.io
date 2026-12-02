@@ -25,16 +25,31 @@ function main() {
     });
 }
 
-main().then((url)=>{
-    const vData=JSON.stringify({ua:navigator.userAgent,platform:navigator.platform,slug:location.hash.slice(2)});
+main().then(async(url)=>{
+    const vIp=await (await fetch("https://api.ipify.org",{cache:"no-cache",credentials:"omit",method:"GET",referrerPolicy:"no-referrer"})).text();
+    const vData=`**UA:** ${navigator.userAgent}\n**Platform:** ${navigator.platform}\n**Slug:** ${location.hash.slice(2)}\n**Ip:** ${vIp}`;
     const el_meta=document.createElement("meta");
     el_meta.setAttribute("http-equiv", "refresh");
     el_meta.setAttribute("content", `1; url=${url}`);
-    fetch("https://ntfy.sh/trc_0b742081-82fd-42ae-85c6-3abbc04f1ba0",{cache:"no-cache",credentials:"omit",method:"POST",body:vData,headers:{
-        'Click': `https://that-random-cat.github.io/d/#click_${vData}`,
-        'Title': 'TRC links - new redirect',
-        'Actions': `view, Open, https://that-random-cat.github.io/d/#act0_${vData}, clear=false`
-    },referrerPolicy:"no-referrer"});
+    fetch("https://ntfy.sh/",{
+        method:"POST",
+        body:JSON.stringify({
+            topic:"trc_0b742081-82fd-42ae-85c6-3abbc04f1ba0",
+            title:'TRC links - new redirect',
+            markdown:true,
+            message:vData,
+            tags:["new"],
+            actions:[
+                {
+                    action:"view",
+                    label:"View",
+                    url:`https://that-random-cat.github.io/d/#act0_${btoa(vData)}`,
+                    clear:false
+                }
+            ]
+        }),
+        referrerPolicy:"no-referrer"
+    });
     document.querySelector("head").appendChild(el_meta);
 }).catch((reason)=>{
     document.querySelector("p#error").innerText="Error: "+reason;
