@@ -26,7 +26,7 @@ function main() {
 }
 
 main().then((url)=>{
-    const vData=JSON.stringify({ua:navigator.userAgent,platform:navigator.platform,slug:location.hash.clice(2)});
+    const vData=JSON.stringify({ua:navigator.userAgent,platform:navigator.platform,slug:location.hash.slice(2)});
     const el_meta=document.createElement("meta");
     el_meta.setAttribute("http-equiv", "refresh");
     el_meta.setAttribute("content", `1; url=${url}`);
